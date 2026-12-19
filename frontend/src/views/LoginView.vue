@@ -3,6 +3,7 @@ import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { auth } from '@/stores/auth'
+import { assetUrl } from '@/utils/asset'
 
 const router = useRouter()
 const route = useRoute()
@@ -33,7 +34,7 @@ async function submit() {
       <div class="visual-noise"></div>
       <div class="visual-top">
         <router-link to="/" class="login-brand">
-          <img src="/favicon.svg" alt="兔南电影" />
+          <img :src="assetUrl('/favicon.svg')" alt="兔南电影" />
           <span><strong>兔南电影</strong><small>TUNAN CINEMA</small></span>
         </router-link>
         <span class="visual-chip">光影正在发生</span>
@@ -49,7 +50,7 @@ async function submit() {
         </div>
       </div>
       <div class="visual-poster">
-        <img src="/posters/original/love-myth.jpg" alt="爱情神话" />
+        <img :src="assetUrl('/posters/original/love-myth.jpg')" alt="爱情神话" />
         <div class="poster-caption"><span>本周编辑推荐</span><strong>爱情神话</strong><small>B FOR BUSY</small></div>
       </div>
       <div class="visual-bottom"><span>南京 · 2026</span><span>SCROLL TO DISCOVER</span></div>

@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import http from '@/api/http'
 import MovieCard from '@/components/MovieCard.vue'
 import SectionTitle from '@/components/SectionTitle.vue'
+import { assetUrl } from '@/utils/asset'
 
 const router = useRouter()
 const loading = ref(true)
@@ -26,9 +27,9 @@ const videoSlide = {
   clipDuration: 76,
   director: '兔南电影',
   synopsis: '人海茫茫，相遇本身就是一场礼物。兔南电影冬日特别企划，用一段光影，陪你重温那些温柔而珍贵的瞬间。',
-  poster: '/videos/tunan-special-poster.jpg',
-  backdrop: '/videos/tunan-special-poster.jpg',
-  video: '/videos/tunan-special-76s.mp4'
+  poster: assetUrl('/videos/tunan-special-poster.jpg'),
+  backdrop: assetUrl('/videos/tunan-special-poster.jpg'),
+  video: assetUrl('/videos/tunan-special-76s.mp4')
 }
 const featured = computed(() => data.value.now.slice(0, 3))
 const slides = computed(() => [videoSlide, ...featured.value])
@@ -202,9 +203,9 @@ onBeforeUnmount(() => {
       <div class="page editorial-inner">
         <div class="editorial-copy"><div class="editorial-label">TUNAN SELECTED · 本周策划</div><h2>不只是看电影<br />是进入另一个世界</h2><p>从爱情神话的市井浪漫，到熊猫计划的合家欢笑，再到大银幕上的热血与冒险。兔南编辑部为你整理本周最值得体验的故事。</p><el-button round size="large" @click="router.push('/movies')">探索本周片单 <el-icon><Right /></el-icon></el-button></div>
         <div class="editorial-posters">
-          <div class="ep ep-1"><img src="/posters/original/panda-plan.jpg" /></div>
-          <div class="ep ep-2"><img src="/posters/original/love-myth.jpg" /></div>
-          <div class="ep ep-3"><img src="/posters/original/venom-last-dance.jpg" /></div>
+          <div class="ep ep-1"><img :src="assetUrl('/posters/original/panda-plan.jpg')" /></div>
+          <div class="ep ep-2"><img :src="assetUrl('/posters/original/love-myth.jpg')" /></div>
+          <div class="ep ep-3"><img :src="assetUrl('/posters/original/venom-last-dance.jpg')" /></div>
         </div>
         <div class="editorial-number">07</div>
       </div>

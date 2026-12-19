@@ -1,10 +1,12 @@
 <script setup>
+import { assetUrl } from '@/utils/asset'
+
 defineProps({ dark: Boolean, compact: Boolean })
 </script>
 
 <template>
   <router-link to="/" class="brand-logo" :class="{ dark, compact }">
-    <span class="brand-mark"><img src="/favicon.svg" alt="兔南电影" /></span>
+    <span class="brand-mark"><img :src="assetUrl('/favicon.svg')" alt="兔南电影" /></span>
     <span v-if="!compact" class="brand-copy">
       <strong>兔南电影</strong>
       <small>TUNAN CINEMA</small>

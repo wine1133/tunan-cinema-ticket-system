@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import http from '@/api/http'
 import { auth } from '@/stores/auth'
+import { assetUrl } from '@/utils/asset'
 
 const router = useRouter()
 const loading = ref(false)
@@ -28,13 +29,13 @@ async function submit() {
   <div class="auth-page">
     <div class="auth-art">
       <router-link to="/" class="back-home"><el-icon><ArrowLeft /></el-icon> 返回首页</router-link>
-      <div class="art-poster"><img src="/posters/original/panda-plan.jpg" alt="熊猫计划" /></div>
+      <div class="art-poster"><img :src="assetUrl('/posters/original/panda-plan.jpg')" alt="熊猫计划" /></div>
       <div class="art-copy"><span>JOIN TUNAN CINEMA</span><h1>每一次相遇<br />都从一场电影开始</h1><p>收藏喜欢的电影，记录每一次评分，找到下一部让你心动的故事。</p></div>
       <div class="art-orbit"></div>
     </div>
     <div class="auth-form-wrap">
       <div class="auth-form">
-        <router-link to="/"><img class="mini-logo" src="/favicon.svg" alt="兔南电影" /></router-link>
+        <router-link to="/"><img class="mini-logo" :src="assetUrl('/favicon.svg')" alt="兔南电影" /></router-link>
         <div class="kicker">CREATE ACCOUNT</div>
         <h2>注册影迷账号</h2>
         <p>加入兔南电影，开启你的观影清单</p>

@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
+import { normalizeAssetUrls } from '@/utils/asset'
 
 const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE || '/api',
@@ -13,7 +14,10 @@ http.interceptors.request.use((config) => {
 })
 
 http.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    response.data = normalizeAssetUrls(response.data)
+    return response
+  },
   (error) => {
     const message = error.response?.data?.message || error.message || '网络连接失败'
     if (error.response?.status === 401) {

@@ -50,7 +50,7 @@ const routes = [
   { path: '/:pathMatch(.*)*', component: () => import('@/views/NotFoundView.vue') }
 ]
 
-const router = createRouter({ history: createWebHistory(), routes, scrollBehavior: () => ({ top: 0 }) })
+const router = createRouter({ history: createWebHistory(import.meta.env.BASE_URL), routes, scrollBehavior: () => ({ top: 0 }) })
 router.beforeEach((to) => {
   const user = auth.state.user
   if (to.meta.auth && !user) return { path: '/login', query: { redirect: to.fullPath } }
